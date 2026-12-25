@@ -184,29 +184,35 @@ From the project notes. The numbers come from [seg_diagnose.py](../spark-kit/seg
 **All scores in this section use our corrected boxes** (1,187 LisaPathfinder boxes replaced, 282 of them in the validation
 data). They can't be compared with the other sections. These are our own corrections, not the course's official file.
 
-All 20,000 validation images. Source: [results_table_corrected_boxes.md](../results/results_table_corrected_boxes.md).
+All 20,000 validation images. Sources: [results_table_corrected_boxes.md](../results/results_table_corrected_boxes.md) for the
+first and the last column, [the scores of the new 640 px detector](../results/det_yolo26s_640_v2/preds_val_eval.json) for the
+one in the middle.
 
-| Metric | 640 px, trained on the original boxes | 1024 px, trained on the corrected boxes |
-|---|---|---|
-| mAP50-95 | 0.9729 | **0.9816** |
-| mAP50 | 0.9919 | **0.9980** |
-| mAP75 | 0.9899 | **0.9940** |
-| Mean IoU of the best box | 0.9707 | **0.9823** |
-| Best boxes with IoU of at least 0.95 | 87.5% | **91.2%** |
-| Right name | 99.98% | 99.98% |
-| LisaPathfinder, box AP50-95 | 0.948 | **0.998** |
+| Metric | 640 px, trained on the original boxes | 640 px, trained on the corrected boxes | 1024 px, trained on the corrected boxes |
+|---|---|---|---|
+| mAP50-95 | 0.9729 | 0.9772 | **0.9816** |
+| mAP50 | 0.9919 | 0.9960 | **0.9980** |
+| mAP75 | 0.9899 | 0.9930 | **0.9940** |
+| Mean IoU of the best box | 0.9707 | 0.9802 | **0.9823** |
+| Best boxes with IoU of at least 0.95 | 87.5% | 88.4% | **91.2%** |
+| Right name | 99.98% | **99.99%** | 99.98% |
+| LisaPathfinder, box AP50-95 | 0.948 | **0.998** | **0.998** |
 
-With one box per image, as in an upload, the new detector reaches 0.9808
-([source](../results/det_yolo26s_1024_v2/preds_val_eval.json)).
+With one box per image, as in an upload, the new detectors reach 0.9768
+([640 px](../results/det_yolo26s_640_v2/preds_val_eval.json)) and 0.9808
+([1024 px](../results/det_yolo26s_1024_v2/preds_val_eval.json)).
 
 **How to read this table:**
 
-- The two detectors differ in two things, the image size and the training boxes. So the table does not show how much the
-  corrected boxes alone bring.
-- The old 1024 px detector has not been scored on the corrected boxes yet. That comparison is not known yet.
-- The boxes of the other nine spacecraft are the same in both versions. On those nine, the new 1024 px detector is as good as
-  the old one: their mean box AP50-95 is 0.9798, against 0.9787 before.
-- Neither the new 1024 px detector nor the 640 px one, still training on 25 December 2026, has a Codabench score yet.
+- The two 640 px detectors differ only in their training boxes. So the corrected boxes bring 0.43 points of mAP50-95 at
+  640 px. The whole gain comes from LisaPathfinder. The mean box AP50-95 of the other nine spacecraft, whose boxes did not
+  change, is 0.9749, against 0.9756 before.
+- With the corrected boxes, 1024 px images bring another 0.44 points over 640 px.
+- The old 1024 px detector has not been scored on the corrected boxes, so the gain from the new boxes at 1024 px is not known
+  yet. On the other nine spacecraft, the new 1024 px detector is as good as the old one: their mean box AP50-95 is 0.9798,
+  against 0.9787 before.
+- Each detector was trained once, so we don't know how much these scores vary from run to run.
+- Neither new detector has a Codabench score yet.
 
 ## 9. Which formula does Codabench use?
 
@@ -247,12 +253,14 @@ score.
 
 ## 11. Training time
 
-One NVIDIA V100 for each run. "With checks" includes the validation after every epoch.
+One NVIDIA V100 for each run. "With checks" includes the validation after every epoch. The same training can take much longer
+on another day: the two 640 px detectors had the same settings and took 2.7 and 5.3 hours.
 
 | Run | Image size | Epochs | Batch | Training only | With checks |
 |---|---|---|---|---|---|
 | [YOLO26-s](../results/det_yolo26s_640/results.csv) | 640 px | 30 | 32 | | 2.7 h |
 | [YOLO26-s](../results/det_yolo26s_1024/results.csv) | 1024 px | 30 | 16 | | 6.2 h |
+| [YOLO26-s, corrected boxes](../results/det_yolo26s_640_v2/results.csv) | 640 px | 30 | 32 | | 5.3 h |
 | [YOLO26-s, corrected boxes](../results/det_yolo26s_1024_v2/results.csv) | 1024 px | 30 | 16 | | 6.4 h |
 | [U-Net ResNet-34](../results/seg_unet_r34_640/log.csv) | 640 px | 20 | 12 | 3.8 h | 3.9 h |
 | [U-Net ResNet-34](../results/seg_unet_r34_1024/log.csv) | 1024 px | 20 | 8 | 9.4 h | 9.8 h |

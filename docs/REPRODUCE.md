@@ -211,16 +211,17 @@ After you type `y`, `new_labels.sh` puts the boxes into `spark640`, keeps a back
 
 | Job | Expected | Our run | Output |
 |---|---|---|---|
-| 640 px | about 3 h | not finished on 25 Dec 2026 | `runs/det_yolo26s_640_v2` |
+| 640 px | about 3 h | 8 h 17 min, 5.3 h of it training | `runs/det_yolo26s_640_v2`; mAP50-95 0.9772 on the corrected boxes |
 | 1024 px | about 7 h | 7 h 33 min | `runs/det_yolo26s_1024_v2`; mAP50-95 0.9816 on the corrected boxes |
 
 - **From now on all detection scores use the corrected boxes.** Don't compare them with earlier ones.
 - Only the 1024 px job rewrites `runs/results_table.md`. If the 640 px job ends later, run `python results_table.py` again on
-  a compute node (5-10 min).
+  a compute node (5-10 min). In our run it ended later, so our
+  [saved table](../results/results_table_corrected_boxes.md) still shows the old 640 px detector.
 - To go back to the original boxes: `python apply_new_labels.py --root $SCRATCH/CV/spark640 --undo`
 - Don't run `prepare.sbatch` again after this step.
 
-The upload with the new detector has not been scored yet:
+The upload with the new 1024 px detector has not been scored yet:
 
 ```bash
 NAME=zoom_sx50_newboxes DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024_v2/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch

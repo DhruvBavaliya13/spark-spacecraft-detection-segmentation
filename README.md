@@ -57,8 +57,8 @@ Every image shows one spacecraft, and all 10 are equally common.
 
 "-" means that we only have the final score.
 
-**Still open (25 December 2026):** a detector trained on corrected boxes is ready but has no Codabench score yet
-([step 10](#10-correct-the-lisapathfinder-boxes-24-25-december-not-finished)).
+**Still open (26 December 2026):** two detectors trained on corrected boxes are ready but have no Codabench score yet
+([step 10](#10-correct-the-lisapathfinder-boxes-24-25-december)).
 
 All tables, with the file each number comes from, are in [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -157,14 +157,15 @@ the spacecraft, a square around it is enlarged to 768 px, a second U-Net segment
 with small panels are drawn up to 3 times as often in training.
 **Result:** 0.8957 per image with a ResNet-34 encoder and 0.9108 with SE-ResNeXt50. Hidden test set: 0.9323 and 0.9401.
 
-### 10. Correct the LisaPathfinder boxes (24-25 December, not finished)
+### 10. Correct the LisaPathfinder boxes (24-25 December)
 
 [fix_lisa_boxes.py](spark-kit/fix_lisa_boxes.py) replaces only boxes that clearly disagree with their mask: 1,187 of
 the 8,000 boxes of this spacecraft. [new_labels.sh](spark-kit/new_labels.sh) and
 [apply_new_labels.py](spark-kit/apply_new_labels.py) put them into the training data and start two new detectors. These are
 our own corrections, not the course's official file.
-**Result so far:** the 1024 px detector is trained and reaches mAP50-95 0.982 on the corrected validation boxes. The
-640 px one was still training on 25 December. Neither has a Codabench score yet.
+**Result so far:** on the corrected validation boxes, the new detectors reach mAP50-95 0.977 at 640 px and 0.982 at
+1024 px. The old 640 px detector reaches 0.973 there, so training on the corrected boxes adds 0.4 points. Neither new
+detector has a Codabench score yet.
 
 ## What the data taught us
 
@@ -221,9 +222,9 @@ Where the data goes, what each job writes and how long it takes: [docs/REPRODUCE
 
 ## Limits and next steps
 
-- **Corrected boxes:** the new 1024 px detector still needs a Codabench upload. We don't know yet whether it scores higher
-  there. The old 1024 px detector has not been scored on the corrected boxes, so the gain from the new labels alone is
-  not known yet either.
+- **Corrected boxes:** the two new detectors still need a Codabench upload. We don't know which boxes the hidden test set
+  uses, so we don't know yet whether they score higher there. The old 1024 px detector has not been scored on the
+  corrected boxes, so the gain at 1024 px is not known yet either.
 - **Combining both zoom models** has not been run yet. The script for it is not in this repository.
 - **The exact Codabench formula** for segmentation is not known to us. A mean per image comes closest to our scores.
 - **Zero-shot models** were tested on 4,000 validation images, with one text prompt per target.

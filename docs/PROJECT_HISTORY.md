@@ -17,7 +17,7 @@ published, so their dates are not the dates of the work. The real dates are on t
 | [7. Training at 1024 px](#step-7-train-at-full-resolution-1024-px-10-22-december) | 10-22 Dec | hidden test set 0.927 |
 | [8. Diagnosis](#step-8-find-out-where-points-are-lost-22-25-december) | 22-25 Dec | small panels are the problem |
 | [9. Zoom stage](#step-9-zoom-in-then-segment-again-23-25-december) | 23-25 Dec | hidden test set 0.9323, then 0.9401 |
-| [10. Corrected boxes](#step-10-correct-the-lisapathfinder-boxes-24-25-december-not-finished) | 24-25 Dec | not finished |
+| [10. Corrected boxes](#step-10-correct-the-lisapathfinder-boxes-24-25-december) | 24-25 Dec | 0.982 on the corrected validation boxes, no Codabench score yet |
 
 ## Step 1. Set up the cluster (2 November)
 
@@ -203,7 +203,7 @@ each model also sees the image flipped (horizontally, vertically and both), and 
   0.9103 instead of 0.9108.
 - With the ResNet-34 zoom model, Smart1 (0.79) and Proba3 (0.87) stay the hardest spacecraft.
 
-## Step 10. Correct the LisaPathfinder boxes (24-25 December, not finished)
+## Step 10. Correct the LisaPathfinder boxes (24-25 December)
 
 **Why.** LisaPathfinder is the weakest class of the detector (box AP50-95 0.901 at 1024 px), and the audit in step 3 showed
 why: many of its boxes are wrong. In December the course published its own corrected label file. We did not use that file:
@@ -218,13 +218,15 @@ It also deletes YOLO's label cache: otherwise, some versions of the library woul
 
 - 1,187 boxes changed: 905 for training and 282 for validation.
 - Tiny dot boxes fell from 13.9% to 0% of this class. The overlap of its boxes with the masks rose from 0.851 to 0.996.
-- Two new detectors started on 25 December at 15:35. The 1024 px one finished the same evening, after 6.4 hours of
-  training. It reaches mAP50-95 0.982 on the corrected validation boxes ([table](RESULTS.md#8-detector-on-corrected-boxes)).
+- Two new detectors started on 25 December at 15:35 and finished the same evening. On the corrected validation boxes, the
+  640 px one reaches mAP50-95 0.977 and the 1024 px one 0.982 ([table](RESULTS.md#8-detector-on-corrected-boxes)).
+- The old and the new 640 px detector differ only in their training boxes. The new one scores 0.4 points higher (0.9729 to
+  0.9772). The whole gain comes from LisaPathfinder: its box AP50-95 rises from 0.948 to 0.998.
 
-**Not finished on 25 December 2026:**
+**Still open on 26 December 2026:**
 
-- The 640 px detector was still training.
 - Neither new detector has a Codabench score yet.
+- The old 1024 px detector has not been scored on the corrected boxes, so the gain at 1024 px is not known yet.
 - We don't know which boxes the hidden test set uses. If it still has the wrong ones, a better detector may not score higher
   there.
 
