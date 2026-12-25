@@ -1,0 +1,179 @@
+{
+  "data": "$SCRATCH/CV/Dataset/spark-2024-train-val",
+  "files": {
+    "images": 80007,
+    "masks": 80005
+  },
+  "image_size": [
+    1024,
+    1024
+  ],
+  "csv": {
+    "train": {
+      "file": "$SCRATCH/CV/Dataset/spark-2024-train-val/train.csv",
+      "columns": [
+        "Image name",
+        "Mask name",
+        "Class",
+        "Bounding box"
+      ],
+      "bbox_column": "Bounding box",
+      "example_bbox": "(272, 280, 648, 480)",
+      "unparsable_bbox_rows": 0
+    },
+    "val": {
+      "file": "$SCRATCH/CV/Dataset/spark-2024-train-val/val.csv",
+      "columns": [
+        "Image name",
+        "Mask name",
+        "Class",
+        "Bounding box"
+      ],
+      "bbox_column": "Bounding box",
+      "example_bbox": "(128, 272, 584, 472)",
+      "unparsable_bbox_rows": 0
+    }
+  },
+  "completeness": [
+    [
+      "train",
+      60000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "val",
+      20000,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "inverted_boxes": 0,
+  "out_of_range": 0,
+  "duplicates": 0,
+  "train_val_overlap": 0,
+  "class_counts": {
+    "train": {
+      "VenusExpress": 6000,
+      "Cheops": 6000,
+      "LisaPathfinder": 6000,
+      "ObservationSat1": 6000,
+      "Proba2": 6000,
+      "Proba3": 6000,
+      "Proba3ocs": 6000,
+      "Smart1": 6000,
+      "Soho": 6000,
+      "XMM Newton": 6000
+    },
+    "val": {
+      "VenusExpress": 2000,
+      "Cheops": 2000,
+      "LisaPathfinder": 2000,
+      "ObservationSat1": 2000,
+      "Proba2": 2000,
+      "Proba3": 2000,
+      "Proba3ocs": 2000,
+      "Smart1": 2000,
+      "Soho": 2000,
+      "XMM Newton": 2000
+    }
+  },
+  "bbox_order": {
+    "verdict": "x-first: (x_min, y_min, x_max, y_max)",
+    "tag": "xy",
+    "mean_iou_x_first": 0.9384752728592848,
+    "mean_iou_row_first": 0.14994662281124888,
+    "share_x_first_better": 1.0,
+    "n": 300
+  },
+  "small_object_share": {
+    "640": 0.01415,
+    "1024": 0.011325
+  },
+  "touching_border": 0.24325,
+  "grid_snap_share": {
+    "x4": {
+      "VenusExpress": 0.97625,
+      "Cheops": 0.0,
+      "LisaPathfinder": 0.007875,
+      "ObservationSat1": 0.983125,
+      "Proba2": 0.992875,
+      "Proba3": 0.972,
+      "Proba3ocs": 0.997,
+      "Smart1": 0.976,
+      "Soho": 0.992125,
+      "XMM Newton": 0.986125
+    },
+    "x8": {
+      "VenusExpress": 0.97625,
+      "Cheops": 0.0,
+      "LisaPathfinder": 0.001,
+      "ObservationSat1": 0.983125,
+      "Proba2": 0.992875,
+      "Proba3": 0.971875,
+      "Proba3ocs": 0.997,
+      "Smart1": 0.976,
+      "Soho": 0.992125,
+      "XMM Newton": 0.986125
+    },
+    "x16": {
+      "VenusExpress": 0.067625,
+      "Cheops": 0.0,
+      "LisaPathfinder": 0.00025,
+      "ObservationSat1": 0.086125,
+      "Proba2": 0.0795,
+      "Proba3": 0.08,
+      "Proba3ocs": 0.077875,
+      "Smart1": 0.07375,
+      "Soho": 0.07075,
+      "XMM Newton": 0.094
+    }
+  },
+  "top_mask_colours": [
+    [
+      "R 0-31, G 0-31, B 0-31",
+      "95.24%"
+    ],
+    [
+      "R 224-255, G 0-31, B 0-31",
+      "3.30%"
+    ],
+    [
+      "R 0-31, G 0-31, B 224-255",
+      "1.02%"
+    ],
+    [
+      "R 32-63, G 0-31, B 0-31",
+      "0.06%"
+    ],
+    [
+      "R 192-223, G 0-31, B 0-31",
+      "0.05%"
+    ],
+    [
+      "R 64-95, G 0-31, B 0-31",
+      "0.03%"
+    ],
+    [
+      "R 0-31, G 0-31, B 192-223",
+      "0.03%"
+    ],
+    [
+      "R 96-127, G 0-31, B 0-31",
+      "0.02%"
+    ]
+  ],
+  "pixel": {
+    "ambiguous": 0.0012919839223225912,
+    "body": 0.0348420524597168,
+    "panel": 0.011202351252237955,
+    "bg": 0.9539555962880453,
+    "brightness": 68.63417353312174
+  }
+}
