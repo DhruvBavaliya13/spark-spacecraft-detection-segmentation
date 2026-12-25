@@ -1,0 +1,26 @@
+# data, weights and generated files never belong in this repository
+Dataset/
+spark640/
+spark1024/
+runs/
+submissions/
+*.pt
+*.pth
+*.ts
+*.onnx
+*.safetensors
+*.npz
+*.zip
+*.tgz
+*.tar.gz
+*.cache
+*.out
+# provided by the course, not ours to publish
+spark-kit/submission.py
+# local files
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.claude/
+.env
