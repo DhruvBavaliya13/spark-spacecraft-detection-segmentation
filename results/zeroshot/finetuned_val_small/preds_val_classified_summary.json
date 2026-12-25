@@ -1,0 +1,58 @@
+{
+  "task": "det_classified",
+  "name": "YOLO26-s (fine-tuned)",
+  "subset": "val_small",
+  "metrics": {
+    "map": 0.9674,
+    "map50": 0.9931,
+    "map75": 0.9859,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.958,
+    "iou>=0.75": 0.987,
+    "iou>=0.9": 0.965,
+    "iou>=0.95": 0.842
+  },
+  "settings": {
+    "top-1 | snap none": {
+      "map": 0.9648,
+      "map50": 0.9887,
+      "map75": 0.9837,
+      "top1_acc": 0.9998,
+      "top1_iou": 0.958,
+      "iou>=0.75": 0.987,
+      "iou>=0.9": 0.965,
+      "iou>=0.95": 0.842
+    },
+    "top-1 | snap nearest": {
+      "map": 0.9694,
+      "map50": 0.9887,
+      "map75": 0.9836,
+      "top1_acc": 0.9998,
+      "top1_iou": 0.9716,
+      "iou>=0.75": 0.987,
+      "iou>=0.9": 0.967,
+      "iou>=0.95": 0.884
+    },
+    "top-all | snap none": {
+      "map": 0.9674,
+      "map50": 0.9931,
+      "map75": 0.9859,
+      "top1_acc": 0.9998,
+      "top1_iou": 0.958,
+      "iou>=0.75": 0.987,
+      "iou>=0.9": 0.965,
+      "iou>=0.95": 0.842
+    },
+    "top-all | snap nearest": {
+      "map": 0.9719,
+      "map50": 0.9931,
+      "map75": 0.9859,
+      "top1_acc": 0.9998,
+      "top1_iou": 0.9716,
+      "iou>=0.75": 0.987,
+      "iou>=0.9": 0.967,
+      "iou>=0.95": 0.884
+    }
+  },
+  "source": "$SCRATCH/CV/runs/zeroshot/finetuned_val_small/preds_val.csv"
+}

@@ -1,0 +1,58 @@
+{
+  "task": "det_agnostic",
+  "name": "Grounding DINO-B 'spacecraft' (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "map": 0.8632,
+    "map50": 0.9514,
+    "map75": 0.9134,
+    "top1_acc": 1.0,
+    "top1_iou": 0.8972,
+    "iou>=0.75": 0.909,
+    "iou>=0.9": 0.831,
+    "iou>=0.95": 0.602
+  },
+  "settings": {
+    "top-1 | snap none": {
+      "map": 0.8351,
+      "map50": 0.916,
+      "map75": 0.8861,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8972,
+      "iou>=0.75": 0.909,
+      "iou>=0.9": 0.831,
+      "iou>=0.95": 0.602
+    },
+    "top-1 | snap nearest": {
+      "map": 0.8401,
+      "map50": 0.916,
+      "map75": 0.8862,
+      "top1_acc": 1.0,
+      "top1_iou": 0.9051,
+      "iou>=0.75": 0.909,
+      "iou>=0.9": 0.832,
+      "iou>=0.95": 0.635
+    },
+    "top-all | snap none": {
+      "map": 0.8632,
+      "map50": 0.9514,
+      "map75": 0.9134,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8972,
+      "iou>=0.75": 0.909,
+      "iou>=0.9": 0.831,
+      "iou>=0.95": 0.602
+    },
+    "top-all | snap nearest": {
+      "map": 0.8678,
+      "map50": 0.951,
+      "map75": 0.9142,
+      "top1_acc": 1.0,
+      "top1_iou": 0.9051,
+      "iou>=0.75": 0.909,
+      "iou>=0.9": 0.832,
+      "iou>=0.95": 0.635
+    }
+  },
+  "source": "$SCRATCH/CV/runs/zeroshot/det_gdino_spacecraft_val_small/boxes.csv"
+}

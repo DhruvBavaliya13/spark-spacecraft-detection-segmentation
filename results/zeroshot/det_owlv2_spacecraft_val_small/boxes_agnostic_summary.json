@@ -1,0 +1,58 @@
+{
+  "task": "det_agnostic",
+  "name": "OWLv2-B/16 'spacecraft' (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "map": 0.8072,
+    "map50": 0.9506,
+    "map75": 0.9197,
+    "top1_acc": 1.0,
+    "top1_iou": 0.8826,
+    "iou>=0.75": 0.931,
+    "iou>=0.9": 0.71,
+    "iou>=0.95": 0.305
+  },
+  "settings": {
+    "top-1 | snap none": {
+      "map": 0.7929,
+      "map50": 0.9305,
+      "map75": 0.9036,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8826,
+      "iou>=0.75": 0.931,
+      "iou>=0.9": 0.71,
+      "iou>=0.95": 0.305
+    },
+    "top-1 | snap nearest": {
+      "map": 0.7948,
+      "map50": 0.9304,
+      "map75": 0.9045,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8857,
+      "iou>=0.75": 0.931,
+      "iou>=0.9": 0.708,
+      "iou>=0.95": 0.356
+    },
+    "top-all | snap none": {
+      "map": 0.8072,
+      "map50": 0.9506,
+      "map75": 0.9197,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8826,
+      "iou>=0.75": 0.931,
+      "iou>=0.9": 0.71,
+      "iou>=0.95": 0.305
+    },
+    "top-all | snap nearest": {
+      "map": 0.809,
+      "map50": 0.9504,
+      "map75": 0.9192,
+      "top1_acc": 1.0,
+      "top1_iou": 0.8857,
+      "iou>=0.75": 0.931,
+      "iou>=0.9": 0.708,
+      "iou>=0.95": 0.356
+    }
+  },
+  "source": "$SCRATCH/CV/runs/zeroshot/det_owlv2_spacecraft_val_small/boxes.csv"
+}

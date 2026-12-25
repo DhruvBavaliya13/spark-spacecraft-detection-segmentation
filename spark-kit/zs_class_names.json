@@ -1,0 +1,33 @@
+{
+  "_comment": "Text used for each SPARK class by zs_classify.py. 'raw' = the dataset's class names; 'readable' = public mission names (no image was looked at to write them). Edit freely and rerun; every prompt set you try is one row of the prompt ablation.",
+  "raw": {
+    "VenusExpress": "VenusExpress",
+    "Cheops": "Cheops",
+    "LisaPathfinder": "LisaPathfinder",
+    "ObservationSat1": "ObservationSat1",
+    "Proba2": "Proba2",
+    "Proba3": "Proba3",
+    "Proba3ocs": "Proba3ocs",
+    "Smart1": "Smart1",
+    "Soho": "Soho",
+    "XMM Newton": "XMM Newton"
+  },
+  "readable": {
+    "VenusExpress": "Venus Express spacecraft",
+    "Cheops": "CHEOPS space telescope",
+    "LisaPathfinder": "LISA Pathfinder spacecraft",
+    "ObservationSat1": "Earth observation satellite",
+    "Proba2": "PROBA-2 satellite",
+    "Proba3": "PROBA-3 spacecraft",
+    "Proba3ocs": "PROBA-3 occulter spacecraft",
+    "Smart1": "SMART-1 lunar probe",
+    "Soho": "SOHO solar observatory",
+    "XMM Newton": "XMM-Newton X-ray observatory"
+  },
+  "templates": [
+    "a photo of the {}.",
+    "a 3D rendering of the {}.",
+    "a rendered image of the {} in orbit.",
+    "the {}, a spacecraft in space."
+  ]
+}

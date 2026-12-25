@@ -1,0 +1,70 @@
+{
+  "task": "seg",
+  "name": "SAM 3 'spacecraft' / 'solar panel' (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "dataset_miou": 0.5865066835726088,
+    "iou_body": 0.6730225022823371,
+    "iou_panel": 0.49999086486288064,
+    "iou_background": 0.9979203473487228,
+    "iou_foreground": 0.9598844644257294,
+    "img_one": 0.5411455120776054,
+    "img_skip": 0.53936682372163,
+    "img_foreground": 0.9481487017402965,
+    "n_images": 4000
+  },
+  "masks": "$SCRATCH/CV/runs/zeroshot/seg_sam3_spacecraft_solar_panel_val_small/masks",
+  "missing_masks": 0,
+  "per_class": {
+    "VenusExpress": {
+      "iou_body": 0.4701,
+      "iou_panel": 0.5144,
+      "iou_foreground": 0.9279
+    },
+    "Cheops": {
+      "iou_body": 0.5712,
+      "iou_panel": 0.4783,
+      "iou_foreground": 0.9757
+    },
+    "LisaPathfinder": {
+      "iou_body": 0.8138,
+      "iou_panel": 0.449,
+      "iou_foreground": 0.981
+    },
+    "ObservationSat1": {
+      "iou_body": 0.7368,
+      "iou_panel": 0.6755,
+      "iou_foreground": 0.9591
+    },
+    "Proba2": {
+      "iou_body": 0.6134,
+      "iou_panel": 0.4289,
+      "iou_foreground": 0.9665
+    },
+    "Proba3": {
+      "iou_body": 0.7341,
+      "iou_panel": 0.4342,
+      "iou_foreground": 0.9522
+    },
+    "Proba3ocs": {
+      "iou_body": 0.7488,
+      "iou_panel": 0.307,
+      "iou_foreground": 0.956
+    },
+    "Smart1": {
+      "iou_body": 0.2079,
+      "iou_panel": 0.3344,
+      "iou_foreground": 0.8764
+    },
+    "Soho": {
+      "iou_body": 0.4421,
+      "iou_panel": 0.218,
+      "iou_foreground": 0.9367
+    },
+    "XMM Newton": {
+      "iou_body": 0.6257,
+      "iou_panel": 0.3628,
+      "iou_foreground": 0.95
+    }
+  }
+}

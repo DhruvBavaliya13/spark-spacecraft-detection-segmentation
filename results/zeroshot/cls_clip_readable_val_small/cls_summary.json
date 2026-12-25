@@ -1,0 +1,59 @@
+{
+  "task": "cls",
+  "name": "clip, readable names (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "accuracy": 0.206,
+    "acc_VenusExpress": 0.03,
+    "acc_Cheops": 0.0125,
+    "acc_LisaPathfinder": 0.5,
+    "acc_ObservationSat1": 0.17,
+    "acc_Proba2": 0.22,
+    "acc_Proba3": 0.115,
+    "acc_Proba3ocs": 0.8875,
+    "acc_Smart1": 0.005,
+    "acc_Soho": 0.0275,
+    "acc_XMM Newton": 0.0925,
+    "probe_1shot": 0.4424166666666667,
+    "probe_10shot": 0.7525000000000001,
+    "probe_100shot": 0.9263333333333333
+  },
+  "model": "openai/clip-vit-large-patch14",
+  "names": "readable",
+  "templates": [
+    "a photo of the {}.",
+    "a 3D rendering of the {}.",
+    "a rendered image of the {} in orbit.",
+    "the {}, a spacecraft in space."
+  ],
+  "probe": {
+    "1": {
+      "mean": 0.4424166666666667,
+      "std": 0.036323966682557614,
+      "runs": [
+        0.431,
+        0.4915,
+        0.40475
+      ]
+    },
+    "10": {
+      "mean": 0.7525000000000001,
+      "std": 0.02656673985769927,
+      "runs": [
+        0.73575,
+        0.73175,
+        0.79
+      ]
+    },
+    "100": {
+      "mean": 0.9263333333333333,
+      "std": 0.0029462782549439376,
+      "runs": [
+        0.92425,
+        0.92425,
+        0.9305
+      ]
+    }
+  },
+  "seconds": 174.4
+}

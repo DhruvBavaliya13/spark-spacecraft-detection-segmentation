@@ -1,0 +1,58 @@
+{
+  "task": "det_agnostic",
+  "name": "YOLOE-26-L 'spacecraft' (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "map": 0.6032,
+    "map50": 0.7731,
+    "map75": 0.6904,
+    "top1_acc": 1.0,
+    "top1_iou": 0.7551,
+    "iou>=0.75": 0.747,
+    "iou>=0.9": 0.507,
+    "iou>=0.95": 0.191
+  },
+  "settings": {
+    "top-1 | snap none": {
+      "map": 0.5742,
+      "map50": 0.732,
+      "map75": 0.658,
+      "top1_acc": 1.0,
+      "top1_iou": 0.7551,
+      "iou>=0.75": 0.747,
+      "iou>=0.9": 0.507,
+      "iou>=0.95": 0.191
+    },
+    "top-1 | snap nearest": {
+      "map": 0.5731,
+      "map50": 0.7323,
+      "map75": 0.656,
+      "top1_acc": 1.0,
+      "top1_iou": 0.7561,
+      "iou>=0.75": 0.747,
+      "iou>=0.9": 0.504,
+      "iou>=0.95": 0.216
+    },
+    "top-all | snap none": {
+      "map": 0.6032,
+      "map50": 0.7731,
+      "map75": 0.6904,
+      "top1_acc": 1.0,
+      "top1_iou": 0.7551,
+      "iou>=0.75": 0.747,
+      "iou>=0.9": 0.507,
+      "iou>=0.95": 0.191
+    },
+    "top-all | snap nearest": {
+      "map": 0.6023,
+      "map50": 0.7731,
+      "map75": 0.6891,
+      "top1_acc": 1.0,
+      "top1_iou": 0.7561,
+      "iou>=0.75": 0.747,
+      "iou>=0.9": 0.504,
+      "iou>=0.95": 0.216
+    }
+  },
+  "source": "$SCRATCH/CV/runs/zeroshot/det_yoloe_spacecraft_val_small/boxes.csv"
+}

@@ -1,0 +1,70 @@
+{
+  "task": "seg",
+  "name": "Grounding DINO-B + SAM 2.1-L 'spacecraft' / 'solar panel' (zero-shot)",
+  "subset": "val_small",
+  "metrics": {
+    "dataset_miou": 0.11571554342664428,
+    "iou_body": 0.07354119815749703,
+    "iou_panel": 0.1578898886957915,
+    "iou_background": 0.9645894843382559,
+    "iou_foreground": 0.5801313041836705,
+    "img_one": 0.15428286214430262,
+    "img_skip": 0.15428286214430262,
+    "img_foreground": 0.8887605676322211,
+    "n_images": 4000
+  },
+  "masks": "$SCRATCH/CV/runs/zeroshot/seg_gdino_sam2_spacecraft_solar_panel_val_small/masks",
+  "missing_masks": 0,
+  "per_class": {
+    "VenusExpress": {
+      "iou_body": 0.1081,
+      "iou_panel": 0.3907,
+      "iou_foreground": 0.8953
+    },
+    "Cheops": {
+      "iou_body": 0.0618,
+      "iou_panel": 0.3577,
+      "iou_foreground": 0.9415
+    },
+    "LisaPathfinder": {
+      "iou_body": 0.0015,
+      "iou_panel": 0.215,
+      "iou_foreground": 0.8995
+    },
+    "ObservationSat1": {
+      "iou_body": 0.1646,
+      "iou_panel": 0.3719,
+      "iou_foreground": 0.9425
+    },
+    "Proba2": {
+      "iou_body": 0.0312,
+      "iou_panel": 0.1991,
+      "iou_foreground": 0.9542
+    },
+    "Proba3": {
+      "iou_body": 0.1387,
+      "iou_panel": 0.2286,
+      "iou_foreground": 0.8724
+    },
+    "Proba3ocs": {
+      "iou_body": 0.0249,
+      "iou_panel": 0.1377,
+      "iou_foreground": 0.8797
+    },
+    "Smart1": {
+      "iou_body": 0.025,
+      "iou_panel": 0.2719,
+      "iou_foreground": 0.7456
+    },
+    "Soho": {
+      "iou_body": 0.0074,
+      "iou_panel": 0.1492,
+      "iou_foreground": 0.8463
+    },
+    "XMM Newton": {
+      "iou_body": 0.031,
+      "iou_panel": 0.1697,
+      "iou_foreground": 0.9106
+    }
+  }
+}
