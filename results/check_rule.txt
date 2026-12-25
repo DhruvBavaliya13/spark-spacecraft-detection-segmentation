@@ -1,0 +1,26 @@
+converting 4000 label masks with submission.py
+
+1) OUR LABELS AGAINST THE COURSE'S CONVERSION
+   body  IoU per image 0.9991 | pixels ours 150636531, course 150702946 | only in the course's: 0 images, only in ours: 0
+   panel IoU per image 0.7306 | pixels ours 51676139, course 52073887 | only in the course's: 831 images, only in ours: 0
+   images with pixels that are body and panel at once: 3993
+
+2) WHICH RULE GIVES THE CODABENCH SCORES? (best match first)
+   labels  formula                                    1024 px     zoom     gain  worst miss
+   CODABENCH                                           0.8985   0.9092  +0.0107
+   ours    per image, only parts in the label          0.8827   0.8963  +0.0135      0.0158
+   ours    per image, absent part = 1                  0.8802   0.8972  +0.0170      0.0183
+   ours    per image, absent part skipped              0.8773   0.8946  +0.0173      0.0212
+   ours    per image, with background, absent = 1      0.9197   0.9311  +0.0114      0.0219
+   ours    per part, then body/panel mean              0.8576   0.8771  +0.0195      0.0409
+   course  per image, with background, absent = 1      0.8541   0.8625  +0.0085      0.0467
+   course  pooled pixels                               0.9521   0.9549  +0.0029      0.0536
+   ours    pooled pixels                               0.9547   0.9575  +0.0028      0.0562
+   course  pooled pixels, with background              0.9677   0.9696  +0.0020      0.0692
+   ours    pooled pixels, with background              0.9694   0.9713  +0.0019      0.0709
+   ours    per image, absent part = 0                  0.7821   0.7952  +0.0132      0.1164
+   course  per part, then body/panel mean              0.7817   0.7943  +0.0126      0.1168
+   course  per image, absent part = 0                  0.7817   0.7943  +0.0126      0.1168
+   course  per image, absent part = 1                  0.7817   0.7943  +0.0126      0.1168
+   course  per image, absent part skipped              0.7817   0.7943  +0.0126      0.1168
+   course  per image, only parts in the label          0.7817   0.7943  +0.0126      0.1168
