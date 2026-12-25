@@ -1,0 +1,27 @@
+== Thu Dec 24 19:43:45 CET 2026 | job 6587373 on iris-177 | out $SCRATCH/CV/runs/seg_zoom768_sx50
+Tesla V100-SXM2-16GB, 16384 MiB
+zoom 768 px | unet/se_resnext50_32x4d | train 60000 | val_small 4000 | batch 8 | 7500 it/epoch | cuda | images with a panel of 1-500 px: 6162 (drawn 3x as often)
+epoch 1/15 loss 0.3741 | train 28.5 min, val 3.8 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8280, best mix 0.8829 (weight 0.0, min panel 50)  * best
+epoch 2/15 loss 0.2650 | train 27.5 min, val 3.8 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8549, best mix 0.8829 (weight 0.0, min panel 50)
+epoch 3/15 loss 0.2437 | train 27.5 min, val 3.7 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8692, best mix 0.8829 (weight 0.0, min panel 50)
+epoch 4/15 loss 0.2260 | train 27.5 min, val 3.6 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8800, best mix 0.8865 (weight 0.5, min panel 20)  * best
+epoch 5/15 loss 0.2141 | train 27.7 min, val 4.4 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8855, best mix 0.8887 (weight 0.7, min panel 0)  * best
+epoch 6/15 loss 0.2021 | train 27.4 min, val 4.1 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8885, best mix 0.8916 (weight 0.7, min panel 0)  * best
+epoch 7/15 loss 0.1947 | train 27.5 min, val 3.6 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8917, best mix 0.8939 (weight 0.7, min panel 0)  * best
+epoch 8/15 loss 0.1849 | train 27.4 min, val 3.8 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9005, best mix 0.9018 (weight 0.7, min panel 0)  * best
+epoch 9/15 loss 0.1783 | train 27.4 min, val 3.6 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9014, best mix 0.9027 (weight 0.7, min panel 0)  * best
+epoch 10/15 loss 0.1717 | train 27.4 min, val 3.7 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9041, best mix 0.9051 (weight 0.7, min panel 0)  * best
+epoch 11/15 loss 0.1663 | train 27.4 min, val 4.2 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9077, best mix 0.9083 (weight 0.7, min panel 0)  * best
+epoch 12/15 loss 0.1618 | train 27.5 min, val 4.1 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9068, best mix 0.9072 (weight 0.7, min panel 0)
+epoch 13/15 loss 0.1598 | train 27.4 min, val 3.8 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9092, best mix 0.9094 (weight 0.7, min panel 0)  * best
+epoch 14/15 loss 0.1563 | train 27.5 min, val 4.2 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9109, best mix 0.9113 (weight 0.7, min panel 0)  * best
+epoch 15/15 loss 0.1548 | train 27.5 min, val 3.9 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.9117, best mix 0.9119 (weight 0.7, min panel 0)  * best
+
+FINAL, all 20000 validation images, settings {'size': 768, 'weight': 0.7, 'min_panel': 0}
+| Model | per-image mIoU | the same, without val_small | pooled mIoU | body | panel |
+|---|---|---|---|---|---|
+| 1024 px model | 0.8794 | 0.8792 | 0.9547 | 0.9635 | 0.9458 |
+| zoom | 0.9103 | 0.9099 | 0.9624 | 0.9703 | 0.9544 |
+| 1024 px model + flips | 0.8842 | 0.8840 | 0.9562 | 0.9652 | 0.9472 |
+| zoom + flips | 0.9108 | 0.9103 | 0.9634 | 0.9713 | 0.9555 |
+== Fri Dec 25 04:18:37 CET 2026 | finished with exit code 0

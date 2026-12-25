@@ -1,0 +1,22 @@
+== Wed Dec 23 14:20:56 CET 2026 | job 6580248 on iris-192 | out $SCRATCH/CV/runs/seg_zoom768
+Tesla V100-SXM2-32GB, 32768 MiB
+zoom 768 px | train 60000 | val_small 4000 | batch 12 | 5000 it/epoch | cuda | images with a panel of 1-500 px: 6162 (drawn 3x as often)
+epoch 1/10 loss 0.2506 | train 42.2 min, val 7.2 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8791, best mix 0.8849 (weight 0.5, min panel 50)  * best
+epoch 2/10 loss 0.2164 | train 42.4 min, val 7.1 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8818, best mix 0.8863 (weight 0.5, min panel 50)  * best
+epoch 3/10 loss 0.2103 | train 42.2 min, val 7.4 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8844, best mix 0.8868 (weight 0.7, min panel 0)  * best
+epoch 4/10 loss 0.2063 | train 40.0 min, val 8.0 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8852, best mix 0.8879 (weight 0.5, min panel 50)  * best
+epoch 5/10 loss 0.1998 | train 43.3 min, val 6.5 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8908, best mix 0.8924 (weight 0.7, min panel 0)  * best
+epoch 6/10 loss 0.1944 | train 41.2 min, val 7.2 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8899, best mix 0.8914 (weight 0.7, min panel 0)
+epoch 7/10 loss 0.1932 | train 38.2 min, val 7.6 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8934, best mix 0.8946 (weight 0.7, min panel 0)  * best
+epoch 8/10 loss 0.1889 | train 47.4 min, val 7.4 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8940, best mix 0.8953 (weight 0.7, min panel 0)  * best
+epoch 9/10 loss 0.1868 | train 44.4 min, val 6.1 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8949, best mix 0.8958 (weight 0.7, min panel 0)  * best
+epoch 10/10 loss 0.1874 | train 36.6 min, val 6.2 min | per-image mIoU: 1024 px model 0.8802, zoom alone 0.8954, best mix 0.8963 (weight 0.7, min panel 0)  * best
+
+FINAL, all 20000 validation images, settings {'size': 768, 'weight': 0.7, 'min_panel': 0}
+| Model | per-image mIoU | the same, without val_small | pooled mIoU | body | panel |
+|---|---|---|---|---|---|
+| 1024 px model | 0.8794 | 0.8792 | 0.9547 | 0.9635 | 0.9458 |
+| zoom | 0.8945 | 0.8941 | 0.9559 | 0.9650 | 0.9467 |
+| 1024 px model + flips | 0.8842 | 0.8840 | 0.9562 | 0.9652 | 0.9472 |
+| zoom + flips | 0.8957 | 0.8953 | 0.9572 | 0.9663 | 0.9480 |
+== Wed Dec 23 23:34:18 CET 2026 | finished with exit code 0
