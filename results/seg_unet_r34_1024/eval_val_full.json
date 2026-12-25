@@ -1,0 +1,10 @@
+{
+  "dataset_miou": 0.9546638411548617,
+  "iou_body": 0.9634902854598777,
+  "iou_panel": 0.9458373968498457,
+  "iou_background": 0.9988388852803077,
+  "iou_foreground": 0.9773621170351953,
+  "img_one": 0.8794101188402714,
+  "img_skip": 0.8766810640480555,
+  "checkpoint": "$SCRATCH/CV/runs/seg_unet_r34_1024/best.pt"
+}

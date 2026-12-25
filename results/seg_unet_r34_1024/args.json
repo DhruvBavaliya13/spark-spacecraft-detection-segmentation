@@ -1,0 +1,22 @@
+{
+  "root": "$SCRATCH/CV/spark640",
+  "out": "$SCRATCH/CV/runs/seg_unet_r34_1024",
+  "arch": "unet",
+  "encoder": "resnet34",
+  "native": "1024",
+  "epochs": "20",
+  "batch": "8",
+  "eval_batch": "8",
+  "lr": "0.0005",
+  "wd": "0.0001",
+  "workers": "6",
+  "seed": "0",
+  "resume": "True",
+  "overfit": "0",
+  "no_pretrained": "False",
+  "eval_only": "False",
+  "ckpt": "None",
+  "subset": "val",
+  "full_res": "False",
+  "tta": "False"
+}
