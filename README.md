@@ -238,4 +238,4 @@ Where the data goes, what each job writes and how long it takes: [docs/REPRODUCE
 - **Computing:** the experiments ran on the HPC facilities of the University of Luxembourg (https://hpc.uni.lu).
 - **Models and libraries:** Ultralytics YOLO26, segmentation_models_pytorch, Grounding DINO, OWLv2, YOLOE, SAM 3, SAM 2.1,
   CLIP.
-- **AI tools:** AI tools (Claude) were used to help write the code and documentation.
+- **AI tools:** AI tools (Claude) were used to help write documentation.
