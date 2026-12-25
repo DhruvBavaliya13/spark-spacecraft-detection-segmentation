@@ -1,0 +1,188 @@
+[
+  {
+    "setting": "top-1 | snap none",
+    "map": 0.9618931001105843,
+    "map50": 0.9877410420247559,
+    "map75": 0.9817614032024571,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9571668968783874,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96215,
+    "iou>=0.95": 0.82975,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9763612307505802,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8794014752498927,
+      "ObservationSat1": 0.9779204337542866,
+      "Proba2": 0.994498137942492,
+      "Proba3": 0.992137043124169,
+      "Proba3ocs": 0.979313641090869,
+      "Smart1": 0.9405045792490883,
+      "Soho": 0.9630397154684155,
+      "XMM Newton": 0.9642023572403948
+    }
+  },
+  {
+    "setting": "top-1 | snap nearest",
+    "map": 0.9658000432669792,
+    "map50": 0.9877410420247559,
+    "map75": 0.9817484548335047,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9707330289466419,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96435,
+    "iou>=0.95": 0.8695,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9806028217192201,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8794014752498927,
+      "ObservationSat1": 0.9787610448198422,
+      "Proba2": 0.9934539473419838,
+      "Proba3": 0.9927434698772728,
+      "Proba3ocs": 0.9815276060313802,
+      "Smart1": 0.9550704922694799,
+      "Soho": 0.9796647010600494,
+      "XMM Newton": 0.9652224870650161
+    }
+  },
+  {
+    "setting": "top-3 | snap none",
+    "map": 0.9634074461766708,
+    "map50": 0.9903385192431328,
+    "map75": 0.9825850731598933,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9571668968783874,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96215,
+    "iou>=0.95": 0.82975,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9773415102300431,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8935646564312949,
+      "ObservationSat1": 0.9779204337542866,
+      "Proba2": 0.994498137942492,
+      "Proba3": 0.992137043124169,
+      "Proba3ocs": 0.979313641090869,
+      "Smart1": 0.9405045792490883,
+      "Soho": 0.9630397154684155,
+      "XMM Newton": 0.9642023572403948
+    }
+  },
+  {
+    "setting": "top-3 | snap nearest",
+    "map": 0.9674106286721884,
+    "map50": 0.9903385192431328,
+    "map75": 0.9835474462036792,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9707330289466419,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96435,
+    "iou>=0.95": 0.8695,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9806008454751705,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8935646564312949,
+      "ObservationSat1": 0.9787610448198422,
+      "Proba2": 0.9934539473419838,
+      "Proba3": 0.9927434698772728,
+      "Proba3ocs": 0.9815276060313802,
+      "Smart1": 0.9550704922694799,
+      "Soho": 0.9796647010600494,
+      "XMM Newton": 0.9671671361797554
+    }
+  },
+  {
+    "setting": "top-all | snap none",
+    "map": 0.9637360004908753,
+    "map50": 0.9909290280037985,
+    "map75": 0.9831092432239584,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9571668968783874,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96215,
+    "iou>=0.95": 0.82975,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9773371533438007,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8968545564595821,
+      "ObservationSat1": 0.9779204337542866,
+      "Proba2": 0.994498137942492,
+      "Proba3": 0.992137043124169,
+      "Proba3ocs": 0.979313641090869,
+      "Smart1": 0.9405045792490883,
+      "Soho": 0.9630397154684155,
+      "XMM Newton": 0.9642023572403948
+    }
+  },
+  {
+    "setting": "top-all | snap nearest",
+    "map": 0.967739618675017,
+    "map50": 0.9909290280037985,
+    "map75": 0.9840716162677444,
+    "images": 20000,
+    "no_prediction": 0,
+    "top1_acc": 0.9998,
+    "top1_iou": 0.9707330289466419,
+    "iou>=0.5": 0.9913,
+    "iou>=0.75": 0.98635,
+    "iou>=0.9": 0.96435,
+    "iou>=0.95": 0.8695,
+    "confusions": [
+      "XMM Newton -> Smart1: 2",
+      "XMM Newton -> Proba3ocs: 1",
+      "XMM Newton -> VenusExpress: 1"
+    ],
+    "per_class_ap": {
+      "VenusExpress": 0.9806008454751705,
+      "Cheops": 0.9515523872356548,
+      "LisaPathfinder": 0.8968545564595821,
+      "ObservationSat1": 0.9787610448198422,
+      "Proba2": 0.9934539473419838,
+      "Proba3": 0.9927434698772728,
+      "Proba3ocs": 0.9815276060313802,
+      "Smart1": 0.9550704922694799,
+      "Soho": 0.9796647010600494,
+      "XMM Newton": 0.9671671361797554
+    }
+  }
+]
