@@ -112,23 +112,32 @@ def pad32(model, x, amp, tta):
 
 
 @torch.no_grad()
-def two_stage(first, zoom, x, size, amp, tta=False, factor=1.3):
-    """Class probabilities of the first model, and of the zoom model pasted into them. Both (B, 3, H, W)."""
+def many_stage(first, members, x, amp, tta=False, factor=1.3):
+    """Class probabilities (B, 3, H, W) of the first model, and one version per (zoom model, input size) in
+    members, with that model's result pasted into the square around the spacecraft."""
     p1 = pad32(first, x, amp, tta)
     fg = (p1.argmax(1) > 0).cpu().numpy()
     H, W = fg.shape[1:]
     sq = [square(b, factor, W, H) if (b := object_box(m)) is not None else None for m in fg]
-    p2 = p1.clone()
     todo = [j for j, q in enumerate(sq) if q is not None]
-    if todo:
-        crops = [F.interpolate(x[j:j + 1, :, t:t + n, le:le + n], size=(size, size), mode="bilinear",
-                               align_corners=False, antialias=n > size) for j in todo for le, t, n in [sq[j]]]
-        ps = predict_scores(zoom, torch.cat(crops).contiguous(memory_format=torch.channels_last), amp, tta)
-        ps = ps if tta else ps.softmax(1)
-        for k, j in enumerate(todo):
-            le, t, n = sq[j]
-            p2[j, :, t:t + n, le:le + n] = F.interpolate(ps[k:k + 1], size=(n, n), mode="bilinear",
-                                                         align_corners=False, antialias=n < size)[0]
+    out = []
+    for zoom, size in members:
+        p2 = p1.clone()
+        if todo:
+            crops = [F.interpolate(x[j:j + 1, :, t:t + n, le:le + n], size=(size, size), mode="bilinear",
+                                   align_corners=False, antialias=n > size) for j in todo for le, t, n in [sq[j]]]
+            ps = predict_scores(zoom, torch.cat(crops).contiguous(memory_format=torch.channels_last), amp, tta)
+            ps = ps if tta else ps.softmax(1)
+            for k, j in enumerate(todo):
+                le, t, n = sq[j]
+                p2[j, :, t:t + n, le:le + n] = F.interpolate(ps[k:k + 1], size=(n, n), mode="bilinear",
+                                                             align_corners=False, antialias=n < size)[0]
+        out.append(p2)
+    return p1, out
+
+
+def two_stage(first, zoom, x, size, amp, tta=False, factor=1.3):
+    p1, (p2,) = many_stage(first, [(zoom, size)], x, amp, tta, factor)
     return p1, p2
 
 
@@ -214,6 +223,7 @@ def main():
     ap.add_argument("--first", required=True, type=Path, help="best.pt of the 1024 px U-Net")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--encoder", default="", help="new zoom model with this smp encoder; default: a copy of --first")
+    ap.add_argument("--init", type=Path, help="best.pt of an earlier zoom run: continue from its zoom model")
     ap.add_argument("--size", type=int, default=768)
     ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch", type=int, default=12)
@@ -241,15 +251,23 @@ def main():
     if not int(ck1["args"].get("native", 0) or 0):
         raise SystemExit("!! --first must be the 1024 px model (seg_unet_r34_1024/best.pt)")
     zargs = {"arch": ck1["args"].get("arch", "unet"), "encoder": a.encoder or ck1["args"].get("encoder", "resnet34")}
+    if a.init:                             # same network, e.g. fine-tuned at a larger --size
+        if a.encoder:
+            raise SystemExit("!! Use --init or --encoder, not both")
+        ck0 = torch.load(a.init, map_location="cpu", weights_only=False)
+        zargs = dict(ck0.get("zoom_args", ck0["args"]))
     old = a.out / "last.pt"
     if old.exists():                       # never continue a run that was started with another network
         was = torch.load(old, map_location="cpu", weights_only=False).get("zoom_args", ck1["args"])
-        if was.get("encoder", "resnet34") != zargs["encoder"]:
+        if was.get("encoder", "resnet34") != zargs.get("encoder", "resnet34"):
             raise SystemExit(f"!! {a.out} holds a run with {was.get('encoder')}: choose another --out")
     first = build(ck1["args"])
     first.load_state_dict(ck1["model"])
     zoom = build(zargs, "imagenet" if a.encoder and not old.exists() else None)
-    if not a.encoder:
+    if a.init:
+        zoom.load_state_dict(ck0["model"])
+        print(f"starting from {a.init} ({ck0['zoom']})")
+    elif not a.encoder:
         zoom.load_state_dict(ck1["model"])
     first, zoom = (m.to(dev).to(memory_format=torch.channels_last) for m in (first, zoom))
     first.eval().requires_grad_(False)
@@ -276,7 +294,7 @@ def main():
             o.load_state_dict(ck[k])
         start, best = ck["epoch"] + 1, ck["best"]
         print(f"Resumed at epoch {start + 1}/{a.epochs} (best so far {best:.4f})")
-    print(f"zoom {a.size} px | {zargs['arch']}/{zargs['encoder']} | train {len(train)} | val_small {len(vs)} | batch {a.batch} | {len(tl)} it/epoch | "
+    print(f"zoom {a.size} px | {zargs.get('arch', 'unet')}/{zargs.get('encoder', 'resnet34')} | train {len(train)} | val_small {len(vs)} | batch {a.batch} | {len(tl)} it/epoch | "
           f"{dev} | images with a panel of 1-500 px: {(draw == 3).sum()} (drawn 3x as often)", flush=True)
 
     for ep in range(start, a.epochs):
