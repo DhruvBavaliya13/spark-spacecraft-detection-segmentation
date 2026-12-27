@@ -1,0 +1,23 @@
+== Sat Dec 26 00:43:27 CET 2026 | job 6597529 on iris-195 | out $SCRATCH/CV/runs/seg_zoom_mix
+Tesla V100-SXM2-32GB, 32768 MiB
+1) CHOOSING on 4000 val_small images: 30 combinations of resnet34@768, resnet34@1024, se_resnext50_32x4d@768, se_resnext50_32x4d@1024
+
+| Combination (all with flips) | per-image mIoU |
+|---|---|
+| NOW: resnet34@768, 1024 px model 30% | 0.8972 |
+| se_resnext50_32x4d@768, 1024 px model 15% | 0.9137 |
+| se_resnext50_32x4d@768, 1024 px model 30% | 0.9130 |
+| se_resnext50_32x4d@768 + se_resnext50_32x4d@1024, 1024 px model 15% | 0.9114 |
+| se_resnext50_32x4d@768 + se_resnext50_32x4d@1024, 1024 px model 30% | 0.9107 |
+| resnet34@768 + se_resnext50_32x4d@768 + se_resnext50_32x4d@1024, 1024 px model 15% | 0.9102 |
+| resnet34@1024 + se_resnext50_32x4d@768 + se_resnext50_32x4d@1024, 1024 px model 15% | 0.9090 |
+
+Saved $SCRATCH/CV/runs/seg_zoom_mix/best.pt: se_resnext50_32x4d@768, 1024 px model 15%
+
+2) CHECKING on the 16000 other validation images
+
+| Model | per-image mIoU | pooled mIoU | body | panel |
+|---|---|---|---|---|
+| now | 0.8953 | 0.9571 | 0.9662 | 0.9480 |
+| combined | 0.9113 | 0.9632 | 0.9712 | 0.9553 |
+== Sat Dec 26 01:30:20 CET 2026 | finished with exit code 0

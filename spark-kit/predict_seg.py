@@ -91,7 +91,11 @@ def main():
     zoom = ck.get("zoom")
     if zoom:
         import seg_zoom
-        first, second, zoom = seg_zoom.load(args.ckpt, dev)
+        if "members" in ck:                             # several zoom models, from zoom_ensemble.py
+            import zoom_ensemble
+            first, members, zoom = zoom_ensemble.load_ensemble(ck, dev)
+        else:
+            first, second, zoom = seg_zoom.load(args.ckpt, dev)
     min_panel = args.min_panel if args.min_panel >= 0 else (zoom or {}).get("min_panel", 0)
     if not zoom:
         model = smp.create_model(a.get("arch", "unet"), encoder_name=a.get("encoder", "resnet34"),
@@ -106,7 +110,10 @@ def main():
     t0, done = time.time(), 0
     with torch.no_grad():
         for x, H, W, ids in loader:
-            if zoom:
+            if zoom and "members" in ck:
+                p1, ps = seg_zoom.many_stage(first, members, x.to(dev), amp, args.tta)
+                scores = zoom_ensemble.blend(p1, ps, zoom["first_share"])
+            elif zoom:
                 scores = seg_zoom.mix(*seg_zoom.two_stage(first, second, x.to(dev), zoom["size"], amp, args.tta),
                                       zoom["weight"])
             else:
