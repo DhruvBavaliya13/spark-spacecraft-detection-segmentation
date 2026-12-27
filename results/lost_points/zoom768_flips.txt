@@ -1,0 +1,43 @@
+file: $SCRATCH/CV/runs/seg_zoom768/eval_val_full_tta_per_image.csv
+images: 20000
+
+SCORE per image: 0.8957   |   all pixels pooled: 0.9572
+
+1) WHERE THE 10.43 LOST POINTS ARE
+   body outline                  20000 images    2.47 points
+   panel completely missed        1449 images    3.62 points
+   panel invented                   69 images    0.17 points
+   panel found, wrong outline    14469 images    4.17 points
+
+2) PANELS BY TRUE SIZE
+   size              panels   missed  missed %   points lost
+   1-20 px              576      473     82.1%         1.32
+   21-100 px            496      337     67.9%         1.06
+   101-500 px           995      414     41.6%         1.75
+   501-2000 px         1372      189     13.8%         1.37
+   over 2000 px       12479       36      0.3%         2.28
+
+3) BY SPACECRAFT
+   class               score    body   panel  missed  invented
+   Smart1             0.7915  0.8919  0.6911     473        10
+   Proba3             0.8717  0.9747  0.7687      40         5
+   VenusExpress       0.8834  0.9019  0.8649       1         0
+   Cheops             0.8841  0.9666  0.8016     291         1
+   Soho               0.9056  0.9541  0.8571     115        16
+   XMM Newton         0.9073  0.9596  0.8549     168        25
+   ObservationSat1    0.9104  0.9449  0.8759      18         2
+   LisaPathfinder     0.9165  0.9744  0.8586     225         0
+   Proba2             0.9290  0.9706  0.8874      81         4
+   Proba3ocs          0.9574  0.9680  0.9468      37         6
+
+4) ERASING TINY PANEL PREDICTIONS (no training)
+   under     0 px: score 0.8957
+   under     5 px: score 0.8958   <- best on half A
+   under    10 px: score 0.8954
+   under    20 px: score 0.8948
+   under    50 px: score 0.8939
+   under   100 px: score 0.8931
+   under   200 px: score 0.8921
+   under   500 px: score 0.8861
+   under  1000 px: score 0.8776
+   gain on the other half of the images: +0.00 points
