@@ -86,6 +86,9 @@ The 16.1% is not in the report. We counted it for this page in the original labe
 The boxes of the other nine spacecraft did not change. These are our own corrections, not the course's official file. The
 original files were not touched.
 
+**Did it help?** Yes. A detector trained on the corrected boxes scores 0.965 on the hidden test set, and the same detector trained
+on the original boxes 0.9554 ([all uploads](RESULTS.md#10-codabench-uploads)).
+
 ## Do we read the masks like the course does?
 
 The course's converter `submission.py` uses another colour limit than we do: half of the brightest value of each colour in

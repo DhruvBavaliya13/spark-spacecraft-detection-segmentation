@@ -35,11 +35,13 @@ down during the project and is in no file of this repository.
 | Zero-shot: SAM 3 + CLIP (4,000 images) | 0.117 | 0.541 | 0.587 |
 | Fine-tuned, 640 px | 0.9677 | 0.8627 | 0.9447 |
 | Fine-tuned, 1024 px | 0.9709 | 0.8794 | 0.9547 |
-| 1024 px + zoom (ResNet-34) + flips | 0.9709 | 0.8957 | 0.9572 |
-| 1024 px + zoom (SE-ResNeXt50) + flips | 0.9709 | **0.9108** | **0.9634** |
+| 1024 px + zoom to 768 px (ResNet-34) + flips | 0.9709 | 0.8957 | 0.9572 |
+| 1024 px + zoom to 768 px (SE-ResNeXt50) + flips | 0.9709 | 0.9108 | 0.9634 |
+| 1024 px + zoom to 1024 px (SE-ResNeXt50) + flips | 0.9709 | **0.9179** | **0.9673** |
 
-Sources: [results_table.md](../results/results_table.md), [ResNet-34 zoom](../results/seg_zoom768/final.json),
-[SE-ResNeXt50 zoom](../results/seg_zoom768_sx50/final.json).
+Sources: [results_table.md](../results/results_table.md), and for the zoom models
+[ResNet-34, 768 px](../results/seg_zoom768/final.json), [SE-ResNeXt50, 768 px](../results/seg_zoom768_sx50/final.json),
+[SE-ResNeXt50, 1024 px](../results/seg_zoom1024_sx50/final.json).
 
 **Hidden test set:** see [section 10](#10-codabench-uploads).
 
@@ -137,47 +139,85 @@ labelled images per spacecraft and a simple classifier on top of CLIP, this rise
 ## 6. Zoom models
 
 All 20,000 validation images. "Without the 4,000" leaves out the images that were used to choose the mixing weight. Sources:
-[ResNet-34 log](../results/seg_zoom768/train_log.txt), [SE-ResNeXt50 log](../results/seg_zoom768_sx50/train_log.txt).
+the logs of [ResNet-34 at 768 px](../results/seg_zoom768/train_log.txt),
+[SE-ResNeXt50 at 768 px](../results/seg_zoom768_sx50/train_log.txt) and
+[SE-ResNeXt50 at 1024 px](../results/seg_zoom1024_sx50/train_log.txt).
 
 | Model | Per image | Per image, without the 4,000 | Pooled | Body IoU | Panel IoU |
 |---|---|---|---|---|---|
 | 1024 px model alone | 0.8794 | 0.8792 | 0.9547 | 0.9635 | 0.9458 |
 | 1024 px model alone + flips | 0.8842 | 0.8840 | 0.9562 | 0.9652 | 0.9472 |
-| with zoom, ResNet-34 | 0.8945 | 0.8941 | 0.9559 | 0.9650 | 0.9467 |
-| with zoom, ResNet-34 + flips | 0.8957 | 0.8953 | 0.9572 | 0.9663 | 0.9480 |
-| with zoom, SE-ResNeXt50 | 0.9103 | 0.9099 | 0.9624 | 0.9703 | 0.9544 |
-| with zoom, SE-ResNeXt50 + flips | **0.9108** | **0.9103** | **0.9634** | **0.9713** | **0.9555** |
+| with zoom to 768 px, ResNet-34 | 0.8945 | 0.8941 | 0.9559 | 0.9650 | 0.9467 |
+| with zoom to 768 px, ResNet-34 + flips | 0.8957 | 0.8953 | 0.9572 | 0.9663 | 0.9480 |
+| with zoom to 768 px, SE-ResNeXt50 | 0.9103 | 0.9099 | 0.9624 | 0.9703 | 0.9544 |
+| with zoom to 768 px, SE-ResNeXt50 + flips | 0.9108 | 0.9103 | 0.9634 | 0.9713 | 0.9555 |
+| with zoom to 1024 px, SE-ResNeXt50 | 0.9171 | 0.9168 | 0.9663 | 0.9736 | 0.9591 |
+| with zoom to 1024 px, SE-ResNeXt50 + flips | **0.9179** | **0.9176** | **0.9673** | **0.9745** | **0.9600** |
 
-Both zoom models chose the same settings: 70% zoom model, 30% first model, and no panel is erased for being small.
+Both models at 768 px chose the same settings: 70% zoom model and 30% first model inside the square. The model at 1024 px chose
+100% zoom model. None of them erases a panel for being small.
+
+**Combining zoom models.** [zoom_ensemble.py](../spark-kit/zoom_ensemble.py) averages several zoom models and zoom sizes, without
+any training. It chose the best combination on 4,000 validation images. This table shows the other 16,000, which played no part in
+the choice. All with flips.
+
+| Test | Chosen combination | Best single model | Combination |
+|---|---|---|---|
+| [ResNet-34 and SE-ResNeXt50, both trained at 768 px](../results/zoom_combinations/run1_resnet34_and_se_resnext50.txt), at 768 and 1024 px | SE-ResNeXt50 alone at 768 px, with 15% first model instead of 30% | 0.9103 | 0.9113 |
+| [SE-ResNeXt50 trained at 768 px and at 1024 px](../results/zoom_combinations/run2_se_resnext50_768_and_1024.txt), at 768, 1024 and 1280 px | the model trained at 1024 px, averaged over all three sizes | 0.9176 | 0.9177 |
+
+- Mixing in the weaker ResNet-34 model made the result worse, so the first test chose a single model. The 0.9103 in that row is from
+  the training log of this model.
+- In the second test, the gain is only 0.01 points, for about three times the work of the zoom model. We keep the single model.
 
 ## 7. Where the segmentation points are lost
 
-From the project notes. The numbers come from [seg_diagnose.py](../spark-kit/seg_diagnose.py) and
-[check_edges.py](../spark-kit/check_edges.py), which print them on the screen.
+All 20,000 validation images. A model that makes no mistake would lose 0 points; 100 points would mean a score of 0. The numbers
+come from [seg_diagnose.py](../spark-kit/seg_diagnose.py). Sources: [1024 px model alone](../results/lost_points/unet_r34_1024.txt),
+[ResNet-34 at 768 px](../results/lost_points/zoom768_flips.txt), [SE-ResNeXt50 at 768 px](../results/lost_points/zoom768_sx50_flips.txt),
+[SE-ResNeXt50 at 1024 px](../results/lost_points/zoom1024_sx50_flips.txt). The zoom models are scored with flips, the first model
+without.
 
-**The 1024 px model without zoom loses 12.06 points** (its score per image is 0.8794):
+**Points lost, by type of error**
 
-| Error | Points lost |
-|---|---|
-| Panel found, but wrong outline | 4.48 |
-| Panel missed completely | 4.22 |
-| Body outline | 2.75 |
-| Panel invented where there is none | 0.61 |
-| **Together** | **12.06** |
+| Error | 1024 px model alone | Zoom to 768 px, ResNet-34 | Zoom to 768 px, SE-ResNeXt50 | Zoom to 1024 px, SE-ResNeXt50 |
+|---|---|---|---|---|
+| Panel found, but wrong outline | 4.48 | 4.17 | 4.00 | **3.84** |
+| Panel missed completely | 4.22 | 3.62 | 2.71 | **2.30** |
+| Body outline | 2.75 | 2.47 | 2.11 | **1.90** |
+| Panel invented where there is none | 0.61 | 0.17 | **0.09** | 0.17 |
+| **Together** | 12.06 | 10.43 | 8.92 | **8.21** |
 
-**Small panels are missed most often** (same model):
+**Panels missed completely, by their true size**
 
-| True size of the panel | Missed completely |
-|---|---|
-| 1-20 pixels | 92% |
-| 101-500 pixels | 52% |
-| more than 2,000 pixels | 0.2% |
+| True size of the panel | Panels | 1024 px model alone | Zoom to 768 px, ResNet-34 | Zoom to 768 px, SE-ResNeXt50 | Zoom to 1024 px, SE-ResNeXt50 |
+|---|---|---|---|---|---|
+| 1-20 pixels | 576 | 92.2% | 82.1% | 76.7% | **70.7%** |
+| 21-100 pixels | 496 | 81.0% | 67.9% | 56.5% | **42.5%** |
+| 101-500 pixels | 995 | 52.3% | 41.6% | 21.9% | **18.5%** |
+| 501-2,000 pixels | 1,372 | 15.6% | 13.8% | 8.7% | **7.4%** |
+| more than 2,000 pixels | 12,479 | 0.2% | 0.3% | 0.2% | **0.1%** |
+| **All sizes, number of panels** | 15,918 | 1,688 | 1,449 | 1,084 | **921** |
 
-**What the ResNet-34 zoom model changed:** panels missed completely fell from 1,688 to 1,449, and invented panels from 243 to
-69. Its hardest spacecraft are Smart1 (0.79) and Proba3 (0.87).
+**Score per spacecraft** (mean per image, from the hardest to the easiest for the first model)
 
-**What is left:** mostly thin edges. If errors within 1 px of a true edge were forgiven, the ResNet-34 zoom model would score
-0.971 instead of 0.897 on 4,000 validation images.
+| Spacecraft | 1024 px model alone | Zoom to 1024 px, SE-ResNeXt50 | Panels still missed |
+|---|---|---|---|
+| Smart1 | 0.7749 | 0.8112 | 442 |
+| Proba3 | 0.8321 | 0.9102 | 32 |
+| VenusExpress | 0.8725 | 0.9050 | 0 |
+| Cheops | 0.8788 | 0.9144 | 95 |
+| Soho | 0.8791 | 0.9228 | 54 |
+| XMM Newton | 0.8808 | 0.9234 | 146 |
+| ObservationSat1 | 0.9079 | 0.9409 | 8 |
+| LisaPathfinder | 0.9086 | 0.9449 | 41 |
+| Proba2 | 0.9172 | 0.9397 | 77 |
+| Proba3ocs | 0.9421 | 0.9667 | 26 |
+
+- Every spacecraft got better. Smart1 stays the hardest: it has 442 of the 921 panels that are still missed.
+- **Thin edges** are a large part of what is left. If errors within 1 px of a true edge were forgiven, the ResNet-34 zoom model
+  would score 0.971 instead of 0.897 on 4,000 validation images. This number is from the project notes;
+  [check_edges.py](../spark-kit/check_edges.py) prints it on the screen. The newer zoom models have not been tested this way.
 
 ## 8. Detector on corrected boxes
 
@@ -208,11 +248,12 @@ With one box per image, as in an upload, the new detectors reach 0.9768
   640 px. The whole gain comes from LisaPathfinder. The mean box AP50-95 of the other nine spacecraft, whose boxes did not
   change, is 0.9749, against 0.9756 before.
 - With the corrected boxes, 1024 px images bring another 0.44 points over 640 px.
-- The old 1024 px detector has not been scored on the corrected boxes, so the gain from the new boxes at 1024 px is not known
-  yet. On the other nine spacecraft, the new 1024 px detector is as good as the old one: their mean box AP50-95 is 0.9798,
+- The old 1024 px detector has not been scored on the corrected boxes, so on the validation images the gain at 1024 px is not
+  known. On the other nine spacecraft, the new 1024 px detector is as good as the old one: their mean box AP50-95 is 0.9798,
   against 0.9787 before.
 - Each detector was trained once, so we don't know how much these scores vary from run to run.
-- Neither new detector has a Codabench score yet.
+- On the hidden test set, the new 1024 px detector scores 0.965, and the old one 0.9554 ([section 10](#10-codabench-uploads)). The
+  new 640 px detector was not uploaded.
 
 ## 9. Which formula does Codabench use?
 
@@ -244,10 +285,17 @@ score.
 | `baseline` | 29 Nov 2026 | YOLO26-s, 640 px | U-Net, 640 px | - | - | 0.9132 |
 | `zeroshot` | 1 Dec 2026 | SAM 3 + CLIP | SAM 3 | - | - | 0.3194 |
 | `px1024_v2` | 22 Dec 2026 | YOLO26-s, 1024 px | U-Net, 1024 px | 0.9554 | 0.8985 | 0.927 |
-| `zoom768` | 24 Dec 2026 | YOLO26-s, 1024 px | with zoom, ResNet-34 + flips | 0.9554 | 0.9092 | 0.9323 |
-| `zoom_sx50` | 25 Dec 2026 | YOLO26-s, 1024 px | with zoom, SE-ResNeXt50 + flips | 0.9554 | **0.9248** | **0.9401** |
+| `zoom768` | 24 Dec 2026 | YOLO26-s, 1024 px | with zoom to 768 px, ResNet-34 + flips | 0.9554 | 0.9092 | 0.9323 |
+| `zoom_sx50` | 25 Dec 2026 | YOLO26-s, 1024 px | with zoom to 768 px, SE-ResNeXt50 + flips | 0.9554 | **0.9248** | 0.9401 |
+| `zoom_sx50_newboxes` | 26 Dec 2026 | YOLO26-s, 1024 px, corrected boxes | with zoom to 768 px, SE-ResNeXt50 + flips | **0.965** | **0.9248** | **0.9449** |
+| `zoom1024_newboxes` | 26 Dec 2026 | YOLO26-s, 1024 px, corrected boxes | with zoom to 1024 px, SE-ResNeXt50 + flips | not scored yet | not scored yet | not scored yet |
 
-- Our YOLO26-s detectors in this table were trained on the original boxes.
+- "Corrected boxes" means that the detector was trained on our own corrected boxes. The other YOLO26-s detectors in this table were
+  trained on the original boxes.
+- `zoom_sx50` and `zoom_sx50_newboxes` differ only in the detector. So training on the corrected boxes brought 0.96 points of
+  detection on the hidden test set. This suggests that the hidden boxes of LisaPathfinder are mostly right, but we can't check that.
+- The gains in segmentation carried over from the validation images to the hidden test set: +1.5 points became +1.6 when the
+  ResNet-34 zoom model was replaced by SE-ResNeXt50.
 - An earlier file, `px1024`, was built with the wrong input size and is left out
   ([what happened](PROJECT_HISTORY.md#step-7-train-at-full-resolution-1024-px-10-22-december)).
 
@@ -266,6 +314,7 @@ on another day: the two 640 px detectors had the same settings and took 2.7 and 
 | [U-Net ResNet-34](../results/seg_unet_r34_1024/log.csv) | 1024 px | 20 | 8 | 9.4 h | 9.8 h |
 | [Zoom, ResNet-34](../results/seg_zoom768/train_log.txt) | 768 px | 10 | 12 | 7.0 h | 8.1 h |
 | [Zoom, SE-ResNeXt50](../results/seg_zoom768_sx50/train_log.txt) | 768 px | 15 | 8 | 6.9 h | 7.9 h |
+| [Zoom, SE-ResNeXt50, continued](../results/seg_zoom1024_sx50/train_log.txt) | 1024 px | 12 | 6 | 9.7 h | 10.4 h |
 
 The linked files hold the epoch times. For the two U-Nets, the time with checks comes from the job logs, which are not in this
 repository.

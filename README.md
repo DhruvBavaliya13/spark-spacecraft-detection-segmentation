@@ -8,7 +8,7 @@ Satellites that repair other satellites or remove debris must find and understan
 project builds that part. It is a team project (team `beta_mics_26` on Codabench) for the Computer Vision course
 CVIA'26 at the University of Luxembourg, started in late October 2026.
 
-**Best score on the hidden test set so far: 0.9401** (25 December 2026).
+**Best score on the hidden test set so far: 0.9449** (26 December 2026).
 
 ## The task
 
@@ -37,11 +37,14 @@ Every image shows one spacecraft, and all 10 are equally common.
 | Zero-shot: SAM 3 + CLIP | 0.117 | 0.541 | 0.587 |
 | Fine-tuned, 640 px | 0.9677 | 0.8627 | 0.9447 |
 | Fine-tuned, 1024 px | 0.9709 | 0.8794 | 0.9547 |
-| 1024 px + zoom (ResNet-34) + flips | 0.9709 | 0.8957 | 0.9572 |
-| 1024 px + zoom (SE-ResNeXt50) + flips | 0.9709 | **0.9108** | **0.9634** |
+| 1024 px + zoom to 768 px (ResNet-34) + flips | 0.9709 | 0.8957 | 0.9572 |
+| 1024 px + zoom to 768 px (SE-ResNeXt50) + flips | 0.9709 | 0.9108 | 0.9634 |
+| 1024 px + zoom to 1024 px (SE-ResNeXt50) + flips | 0.9709 | **0.9179** | **0.9673** |
 
 - Scored on all 20,000 validation images, except the zero-shot row (4,000 of them).
 - The detection scores use the original box labels. The zoom stage only changes the segmentation.
+- The detector trained on our corrected boxes is not in this table, because it is scored on other boxes: it reaches 0.9816
+  on the corrected validation boxes ([step 10](#10-correct-the-lisapathfinder-boxes-24-26-december)).
 - "Mean per image" scores every image and takes the mean. A part that is missing from both the label and the prediction
   counts as 1. "Pixels pooled" counts the pixels of all images together.
 
@@ -52,13 +55,14 @@ Every image shows one spacecraft, and all 10 are equally common.
 | Zero-shot: SAM 3 + CLIP | - | - | 0.3194 |
 | Fine-tuned, 640 px | - | - | 0.9132 |
 | Fine-tuned, 1024 px | 0.9554 | 0.8985 | 0.927 |
-| 1024 px + zoom (ResNet-34) + flips | 0.9554 | 0.9092 | 0.9323 |
-| 1024 px + zoom (SE-ResNeXt50) + flips | 0.9554 | **0.9248** | **0.9401** |
+| 1024 px + zoom to 768 px (ResNet-34) + flips | 0.9554 | 0.9092 | 0.9323 |
+| 1024 px + zoom to 768 px (SE-ResNeXt50) + flips | 0.9554 | **0.9248** | 0.9401 |
+| the same, with the detector trained on corrected boxes | **0.965** | **0.9248** | **0.9449** |
 
 "-" means that we only have the final score.
 
-**Still open (26 December 2026):** two detectors trained on corrected boxes are ready but have no Codabench score yet
-([step 10](#10-correct-the-lisapathfinder-boxes-24-25-december)).
+**Still open (27 December 2026):** the upload with our best segmentation model, the zoom to 1024 px, is built and passed all
+checks, but it has no Codabench score yet ([step 11](#11-zoom-in-further-and-combine-models-26-december)).
 
 All tables, with the file each number comes from, are in [docs/RESULTS.md](docs/RESULTS.md).
 
@@ -66,7 +70,7 @@ All tables, with the file each number comes from, are in [docs/RESULTS.md](docs/
 
 ```mermaid
 flowchart TD
-    A["Detection test image"] --> B["YOLO26-s at 1024 px"]
+    A["Detection test image"] --> B["YOLO26-s at 1024 px,<br/>trained on corrected boxes"]
     B --> C["Best box and name"]
     C --> D["Round the box to the 8-pixel grid<br/>(not Cheops and LisaPathfinder)"]
     D --> E["detection.csv"]
@@ -81,6 +85,9 @@ flowchart TD
     E --> L["submission.zip"]
     K --> L
 ```
+
+This is the system with our best Codabench score. Our newest zoom model enlarges the square to 1024 px, and inside the square
+only its own result counts. It is better on the validation images (0.9179 against 0.9108 per image).
 
 ## Step by step
 
@@ -157,15 +164,23 @@ the spacecraft, a square around it is enlarged to 768 px, a second U-Net segment
 with small panels are drawn up to 3 times as often in training.
 **Result:** 0.8957 per image with a ResNet-34 encoder and 0.9108 with SE-ResNeXt50. Hidden test set: 0.9323 and 0.9401.
 
-### 10. Correct the LisaPathfinder boxes (24-25 December)
+### 10. Correct the LisaPathfinder boxes (24-26 December)
 
 [fix_lisa_boxes.py](spark-kit/fix_lisa_boxes.py) replaces only boxes that clearly disagree with their mask: 1,187 of
 the 8,000 boxes of this spacecraft. [new_labels.sh](spark-kit/new_labels.sh) and
 [apply_new_labels.py](spark-kit/apply_new_labels.py) put them into the training data and start two new detectors. These are
 our own corrections, not the course's official file.
-**Result so far:** on the corrected validation boxes, the new detectors reach mAP50-95 0.977 at 640 px and 0.982 at
-1024 px. The old 640 px detector reaches 0.973 there, so training on the corrected boxes adds 0.4 points. Neither new
-detector has a Codabench score yet.
+**Result:** on the corrected validation boxes, the new detectors reach mAP50-95 0.977 at 640 px and 0.982 at 1024 px. The old
+640 px detector reaches 0.973 there, so training on the corrected boxes adds 0.4 points. On the hidden test set, the new
+1024 px detector raises detection from 0.9554 to 0.965, and the final score from 0.9401 to 0.9449.
+
+### 11. Zoom in further and combine models (26 December)
+
+[seg_zoom.py](spark-kit/seg_zoom.py) can now continue from an earlier zoom model. We trained the SE-ResNeXt50 model for 12 more
+epochs, with the square enlarged to 1024 px instead of 768 px. [zoom_ensemble.py](spark-kit/zoom_ensemble.py)
+([job](spark-kit/zoom_ensemble.sbatch)) tests whether an average of several zoom models and zoom sizes is better than one model.
+**Result:** 0.9179 per image, our best segmentation on the validation images. Panels missed completely fall from 1,084 to 921.
+Combining hardly helps: the best mix scores 0.9177 instead of 0.9176 on 16,000 images, so we keep the single model.
 
 ## What the data taught us
 
@@ -207,7 +222,11 @@ micromamba activate spark
 python fetch_weights.py se_resnext50_32x4d         # once: all pretrained weights
 sbatch prepare.sbatch                              # 640 px copies, labels, index
 
-# when the preparation is done: both 1024 px models
+# when the preparation is done: repair the wrong LisaPathfinder boxes (on a compute node)
+python fix_lisa_boxes.py
+python apply_new_labels.py --new $SCRATCH/CV/Dataset/lisa_boxes_from_masks --root $SCRATCH/CV/spark640
+
+# then both 1024 px models
 sbatch train_det_1024.sbatch                       # detector, about 7 h
 sbatch train_seg_1024.sbatch                       # first U-Net, about 10-11 h
 
@@ -215,17 +234,22 @@ sbatch train_seg_1024.sbatch                       # first U-Net, about 10-11 h
 OUT=$SCRATCH/CV/runs/seg_zoom768_sx50 BATCH=8 EXTRA="--encoder se_resnext50_32x4d --epochs 15 --lr 3e-4" sbatch train_zoom.sbatch
 
 # when all trainings are done: predictions, submission.zip and all checks
-NAME=zoom_sx50 DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
+NAME=zoom_sx50_newboxes DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024_v2/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
 ```
+
+The zoom to 1024 px continues from the zoom model above and takes about 11 more hours:
+[step 8 of the guide](docs/REPRODUCE.md#8-zoom-models).
 
 Where the data goes, what each job writes and how long it takes: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Limits and next steps
 
-- **Corrected boxes:** the two new detectors still need a Codabench upload. We don't know which boxes the hidden test set
-  uses, so we don't know yet whether they score higher there. The old 1024 px detector has not been scored on the
-  corrected boxes, so the gain at 1024 px is not known yet either.
-- **Combining both zoom models** has not been run yet. The script for it is not in this repository.
+- **Zoom to 1024 px:** our best segmentation model still needs a Codabench score.
+- **Small and thin panels** stay the hardest part. The best model still misses 71% of the panels with 1-20 pixels.
+- **Combining zoom models** hardly helped. All of them are U-Nets with the same first model. A different kind of network might
+  add more, but we have not tried that.
+- **Corrected boxes:** they are our own correction, not the course's official file. The old 1024 px detector has not been
+  scored on them, so for 1024 px we know the gain only from the hidden test set.
 - **The exact Codabench formula** for segmentation is not known to us. A mean per image comes closest to our scores.
 - **Zero-shot models** were tested on 4,000 validation images, with one text prompt per target.
 - **All images are synthetic.** Nothing here shows how the models do on real photos.

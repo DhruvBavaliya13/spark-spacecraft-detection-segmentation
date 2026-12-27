@@ -166,34 +166,50 @@ The zoom stage needs the 1024 px U-Net from step 7.
 # ResNet-34 zoom model, 10 epochs
 sbatch train_zoom.sbatch
 
-# SE-ResNeXt50 zoom model, 15 epochs: our best segmentation
+# SE-ResNeXt50 zoom model, 15 epochs
 python fetch_weights.py se_resnext50_32x4d      # once, on the access node: its pretrained encoder
 OUT=$SCRATCH/CV/runs/seg_zoom768_sx50 BATCH=8 EXTRA="--encoder se_resnext50_32x4d --epochs 15 --lr 3e-4" sbatch train_zoom.sbatch
+
+# when that is done: the same model, 12 more epochs at a larger zoom: our best segmentation
+OUT=$SCRATCH/CV/runs/seg_zoom1024_sx50 BATCH=6 EXTRA="--init $SCRATCH/CV/runs/seg_zoom768_sx50/best.pt --size 1024 --epochs 12 --lr 1.5e-4" sbatch train_zoom.sbatch
 ```
 
 | Run | Time limit | Our run | Output |
 |---|---|---|---|
 | ResNet-34 | 14 h | 9 h 13 min | `runs/seg_zoom768`; 0.8957 per image with flips |
 | SE-ResNeXt50 | 14 h | 8 h 35 min | `runs/seg_zoom768_sx50`; 0.9108 per image with flips |
+| SE-ResNeXt50, continued at 1024 px | 14 h | 11 h 20 min | `runs/seg_zoom1024_sx50`; 0.9179 per image with flips |
 
-The two uploads (our runs took 17 and 24 min):
+The first two uploads use the detector from step 7 (our runs took 17 and 24 min):
 
 ```bash
 NAME=zoom768 DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
 NAME=zoom_sx50 DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
 ```
 
-`zoom_sx50` is our best upload: 0.9401 on the hidden test set.
+`zoom_sx50` scored 0.9401 on the hidden test set. Our best uploads use the new detector: see [step 10](#10-correct-the-lisapathfinder-boxes).
+
+**Combining zoom models (optional, no training).** The first model in `ZOOMS` is the one to beat:
+
+```bash
+sbatch zoom_ensemble.sbatch            # ResNet-34 and SE-ResNeXt50, at 768 and 1024 px
+ZOOMS="$SCRATCH/CV/runs/seg_zoom1024_sx50/best.pt $SCRATCH/CV/runs/seg_zoom768_sx50/best.pt" OUT=$SCRATCH/CV/runs/seg_zoom_mix2 EXTRA="--sizes 768 1024 1280" sbatch zoom_ensemble.sbatch
+```
+
+Our runs took 47 min and 1 h 48 min, and neither mix was worth using ([logs](../results/zoom_combinations)). The first run used an
+earlier version of the script, which did not try to leave the first model out completely.
 
 ## 9. Find out where points are lost
 
 ```bash
 python seg_diagnose.py          # a few seconds; needs the scores of the 1024 px U-Net from step 7
+python seg_diagnose.py --csv $SCRATCH/CV/runs/seg_zoom1024_sx50/eval_val_full_tta_per_image.csv     # the same for a zoom model
 sbatch check_rule.sbatch        # needs the ResNet-34 zoom model from step 8 and the course's submission.py
 ```
 
 `check_rule.sbatch` saves its predictions in `runs/check_rule` and prints the comparison in its log. Our result is in
-[results/check_rule.txt](../results/check_rule.txt). Then, on a compute node:
+[results/check_rule.txt](../results/check_rule.txt), and the output of `seg_diagnose.py` for four models is in
+[results/lost_points/](../results/lost_points). Then, on a compute node:
 
 ```bash
 si -c 4 -t 0:30:00
@@ -221,11 +237,14 @@ After you type `y`, `new_labels.sh` puts the boxes into `spark640`, keeps a back
 - To go back to the original boxes: `python apply_new_labels.py --root $SCRATCH/CV/spark640 --undo`
 - Don't run `prepare.sbatch` again after this step.
 
-The upload with the new 1024 px detector has not been scored yet:
+The uploads with the new 1024 px detector (our runs took 36 and 32 min):
 
 ```bash
 NAME=zoom_sx50_newboxes DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024_v2/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom768_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
+NAME=zoom1024_newboxes DET_WEIGHTS=$SCRATCH/CV/runs/det_yolo26s_1024_v2/weights/best.pt SEG_CKPT=$SCRATCH/CV/runs/seg_zoom1024_sx50/best.pt SEG_EXTRA="--tta" sbatch submit_test.sbatch
 ```
+
+`zoom_sx50_newboxes` is our best upload: 0.9449 on the hidden test set. `zoom1024_newboxes` has not been scored yet.
 
 ## Versions
 
